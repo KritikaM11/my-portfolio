@@ -1,9 +1,13 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Apply a saved choice before first paint. Light is the default.
+    try { if (localStorage.getItem('chosen-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch { /* storage blocked */ }
+  </script>
   <title>Kritika Mittal · Software Developer</title>
   <meta name="description" content="Kritika Mittal, software developer. Full-stack projects with React, Node.js, MongoDB, Socket.io and WebRTC." />
   <meta property="og:title" content="Kritika Mittal · Software Developer" />

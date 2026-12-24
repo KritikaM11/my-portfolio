@@ -2,18 +2,21 @@ import { useEffect, useState } from 'react'
 import { navLinks, profile } from '../data'
 import { ExternalLink, Icon } from './ui'
 
-const savedTheme = () => localStorage.getItem('theme') || 'dark'
+// index.html sets the starting theme before first paint.
+const startTheme = () => document.documentElement.dataset.theme
 
 const Navbar = () => {
   const [open, setOpen] = useState(false)
-  const [theme, setTheme] = useState(savedTheme)
+  const [theme, setTheme] = useState(startTheme)
   const [active, setActive] = useState('')
   const [scrolled, setScrolled] = useState(false)
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('theme', theme)
-  }, [theme])
+  const switchTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    try { localStorage.setItem('chosen-theme', next) } catch { /* storage blocked */ }
+    setTheme(next)
+  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -41,8 +44,7 @@ const Navbar = () => {
         </ul>
 
         <div className="nav-actions">
-          <button className="icon-btn" aria-label="Switch colour theme"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+          <button className="icon-btn" aria-label="Switch colour theme" onClick={switchTheme}>
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
           <ExternalLink className="btn btn-small nav-resume" href={profile.resume}>Resume</ExternalLink>

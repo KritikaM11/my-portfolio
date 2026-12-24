@@ -1,10 +1,8 @@
 import { profile, stats } from '../data'
-import Stars from './Stars'
 import { ExternalLink, Icon } from './ui'
 
 const Hero = () => (
   <section id="top" className="hero">
-    <Stars />
     <div className="container hero-intro">
       <p className="badge" data-intro><span className="dot" />Open to SDE, Full Stack (MERN), Frontend and Backend roles</p>
       <h1 data-intro>Kritika <span className="gradient-text">Mittal</span></h1>
