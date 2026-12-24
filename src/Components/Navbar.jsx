@@ -33,7 +33,7 @@ const Navbar = () => {
   return (
     <header className={`nav ${scrolled || open ? 'nav-solid' : ''}`}>
       <nav className="container nav-inner">
-        <a href="#top" className="logo" onClick={() => setOpen(false)}>kritika<span>.dev</span></a>
+        <a href="#top" className="logo" onClick={() => setOpen(false)}>Kritika <span>Mittal</span></a>
 
         <ul id="menu" className={`nav-links ${open ? 'open' : ''}`}>
           {navLinks.map(({ id, label }) => (

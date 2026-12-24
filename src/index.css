@@ -133,7 +133,7 @@ button, input, textarea { font: inherit; color: inherit; }
   border-color: var(--border);
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.logo { font: 700 20px var(--display); }
+.logo { font: 700 20px var(--display); white-space: nowrap; column-gap: 0.25em; }
 .logo span { color: var(--accent); }
 .nav-links { display: flex; gap: 30px; font-size: 14.5px; }
 .nav-links a { color: color-mix(in srgb, var(--text) 78%, transparent); transition: color 0.2s; }
