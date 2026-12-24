@@ -1,0 +1,59 @@
+import { useEffect, useState } from 'react'
+import { navLinks, profile } from '../data'
+import { ExternalLink, Icon } from './ui'
+
+const savedTheme = () => localStorage.getItem('theme') || 'dark'
+
+const Navbar = () => {
+  const [open, setOpen] = useState(false)
+  const [theme, setTheme] = useState(savedTheme)
+  const [active, setActive] = useState('')
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('theme', theme)
+  }, [theme])
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20)
+      const line = window.innerHeight * 0.4
+      const current = navLinks.filter(({ id }) => document.getElementById(id)?.getBoundingClientRect().top < line).pop()
+      setActive(current?.id || '')
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <header className={`nav ${scrolled || open ? 'nav-solid' : ''}`}>
+      <nav className="container nav-inner">
+        <a href="#top" className="logo" onClick={() => setOpen(false)}>kritika<span>.dev</span></a>
+
+        <ul id="menu" className={`nav-links ${open ? 'open' : ''}`}>
+          {navLinks.map(({ id, label }) => (
+            <li key={id}>
+              <a href={`#${id}`} className={active === id ? 'active' : ''} onClick={() => setOpen(false)}>{label}</a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="nav-actions">
+          <button className="icon-btn" aria-label="Switch colour theme"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+          </button>
+          <ExternalLink className="btn btn-small nav-resume" href={profile.resume}>Resume</ExternalLink>
+          <button className="icon-btn menu-btn" aria-label="Menu" aria-expanded={open} aria-controls="menu"
+            onClick={() => setOpen(!open)}>
+            <Icon name={open ? 'close' : 'menu'} />
+          </button>
+        </div>
+      </nav>
+    </header>
+  )
+}
+
+export default Navbar
