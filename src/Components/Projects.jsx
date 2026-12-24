@@ -11,19 +11,39 @@ const Projects = () => {
   const stack = useRef(null)
 
   useLayoutEffect(() => {
+    const list = stack.current
+    // Every card gets the tallest card's height, so none peeks out from under the next.
+    // CSS uses it to decide where a card pins, even when it is taller than the screen.
+    let width = 0
+    const measure = () => {
+      if (list.clientWidth === width) return
+      width = list.clientWidth
+      list.style.removeProperty('--card-h')
+      const tallest = Math.max(...[...list.children].map((item) => item.firstElementChild.offsetHeight))
+      list.style.setProperty('--card-h', `${tallest}px`)
+      ScrollTrigger.refresh()
+    }
+    measure()
+    const resize = new ResizeObserver(measure)
+    resize.observe(list)
+    document.fonts.ready.then(() => { width = 0; measure() })
+
     const media = gsap.matchMedia()
     // CSS makes the cards sticky under the same condition as this query.
-    media.add('(min-width: 1040px) and (min-height: 630px) and (prefers-reduced-motion: no-preference)', () => {
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       const items = [...stack.current.children]
       items.slice(0, -1).forEach((item, index) => {
         gsap.to(item.firstElementChild, {
           scale: 1 - (items.length - 1 - index) * 0.035,
           ease: 'none',
-          scrollTrigger: { trigger: items[index + 1], start: 'top bottom', end: 'top 100px', scrub: true },
+          scrollTrigger: { trigger: items[index + 1], start: 'top bottom', end: 'top 100px', scrub: true, invalidateOnRefresh: true },
         })
       })
     })
-    return () => media.revert()
+    return () => {
+      resize.disconnect()
+      media.revert()
+    }
   }, [])
 
   return (

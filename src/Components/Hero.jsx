@@ -5,7 +5,10 @@ const Hero = () => (
   <section id="top" className="hero">
     <div className="container hero-intro">
       <p className="badge" data-intro><span className="dot" />Open to SDE, Full Stack (MERN), Frontend and Backend roles</p>
-      <h1 data-intro>Kritika <span className="gradient-text">Mittal</span></h1>
+      <h1 aria-label="Kritika Mittal">
+        <span className="word" aria-hidden="true"><span data-word>Kritika</span></span>{' '}
+        <span className="word" aria-hidden="true"><span data-word className="gradient-text">Mittal</span></span>
+      </h1>
       <p className="hero-role" data-intro>Software Developer</p>
       <p className="lead" data-intro>
         I turn ideas into full-stack products that are live, from real-time video calls to bookings and payments.

@@ -32,36 +32,36 @@ const Contact = () => {
 
   return (
     <section id="contact" className="section">
-      <div className="container">
-        <SectionHeading eyebrow="Contact" title="Let’s work on something great" />
-        <div className="pitch" data-reveal>
-          <p>
-            I’m open to <strong>SDE, Full Stack (MERN), Frontend and Backend roles</strong>, and happy to learn the
-            technologies a role needs. If you have one in mind, I’d love to hear about it.
-          </p>
-          <p>
-            I’m currently available for <strong>freelance projects and collaborations</strong>. Whether you need a
-            complete web presence, an immersive experience, or technical expertise for your team, I’m here to help turn
-            your vision into reality.
-          </p>
-          <p>
-            From early-stage startups to established enterprises, I partner with clients who value quality, creativity,
-            and attention to detail.
-          </p>
-        </div>
-      </div>
       <div className="container contact-grid">
-        <ul className="contact-list" data-reveal>
-          <li><a href={`mailto:${profile.email}`}><Icon name="mail" />{profile.email}</a></li>
-          <li><a href={`tel:${profile.phone.replace(/\s/g, '')}`}><Icon name="phone" />{profile.phone}</a></li>
-          <li><ExternalLink href={profile.github}><Icon name="github" />GitHub</ExternalLink></li>
-          <li><ExternalLink href={profile.linkedin}><Icon name="linkedin" />LinkedIn</ExternalLink></li>
-        </ul>
+        <div>
+          <SectionHeading eyebrow="Contact" title="Let’s work on something great" />
+          <div className="pitch" data-reveal>
+            <p>
+              I’m open to <strong>SDE, Full Stack (MERN), Frontend and Backend roles</strong>, and happy to learn the
+              technologies a role needs. If you have one in mind, I’d love to hear about it.
+            </p>
+            <p>
+              I’m currently available for <strong>freelance projects and collaborations</strong>. Whether you need a
+              complete web presence, an immersive experience, or technical expertise for your team, I’m here to help turn
+              your vision into reality.
+            </p>
+            <p>
+              From early-stage startups to established enterprises, I partner with clients who value quality, creativity,
+              and attention to detail.
+            </p>
+          </div>
+          <ul className="contact-links" data-reveal>
+            <li><a className="icon-btn" href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`} title={profile.email}><Icon name="mail" /></a></li>
+            <li><a className="icon-btn" href={`tel:${profile.phone.replace(/\s/g, '')}`} aria-label={`Call ${profile.phone}`} title={profile.phone}><Icon name="phone" /></a></li>
+            <li><ExternalLink className="icon-btn" href={profile.github} aria-label="GitHub" title="GitHub"><Icon name="github" /></ExternalLink></li>
+            <li><ExternalLink className="icon-btn" href={profile.linkedin} aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" /></ExternalLink></li>
+          </ul>
+        </div>
 
         <form className="card form" onSubmit={onSubmit} data-reveal>
           <label>Name<input type="text" name="name" autoComplete="name" required /></label>
           <label>Email<input type="email" name="email" autoComplete="email" required /></label>
-          <label>Message<textarea name="message" rows="5" required /></label>
+          <label>Message<textarea name="message" rows="5" required data-lenis-prevent /></label>
           <button className="btn" disabled={status === 'sending'}>
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
