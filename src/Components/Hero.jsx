@@ -11,8 +11,8 @@ const Hero = () => (
       </h1>
       <p className="hero-role" data-intro>Software Developer</p>
       <p className="lead" data-intro>
-        I turn ideas into full-stack products that are live, from real-time video calls to bookings and payments.
-        Final-year Computer Science student and two-time national hackathon finalist who enjoys solving hard problems.
+        I’m a full-stack developer based in Bhopal, building MERN applications with real-time communication, secure
+        sign-in and online payments. I combine strong engineering fundamentals with hands-on product building.
       </p>
       <div className="hero-actions" data-intro>
         <a className="btn" href="#projects">View my work</a>
